@@ -4,13 +4,15 @@
 specfile_path: golang-github-facebook-time.spec
 files_to_sync:
   - golang-github-facebook-time.spec
+  - go-vendor-tools.toml
   - .packit.yaml
 
 upstream_package_name: time
 downstream_package_name: golang-github-facebook-time
+dist_git_base_url: https://src.fedoraproject.org/rpms/golang-github-facebook-time.git
 actions:
   # Fetch the specfile from Rawhide, remove the snapshot and drop any patches
-  post-upstream-clone: "bash -c \"curl -s https://src.fedoraproject.org/rpms/golang-github-facebook-time/raw/main/f/golang-github-facebook-time.spec | sed -e '/^%global date/d' -e '/^%global commit/d' -e '/^%global shortcommit/d' -e '/^Patch[0-9]/d' -e 's/^Version:.*/Version:        0/' -e '/^%undefine distprefix/d' > golang-github-facebook-time.spec\""
+  post-upstream-clone: 'bash -c "curl -s https://src.fedoraproject.org/rpms/golang-github-facebook-time/raw/main/f/golang-github-facebook-time.spec | sed -e \"s|%global date.*|%global date `date +%Y%m%d`|\" | sed -e \"s|%global commit.*|%global commit `git rev-parse HEAD`|\" > golang-github-facebook-time.spec"; curl -OR https://src.fedoraproject.org/rpms/golang-github-facebook-time/raw/main/f/go-vendor-tools.toml'
 
 srpm_build_deps:
   - bash
